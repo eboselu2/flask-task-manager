@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Task</title>
+</head>
+<body>
+    <h2>Edit Task</h2>
+    <form method="post">
+        <label>Task:</label>
+        <input type="text" name="task" value="{{ task['Task'] }}" required><br>
+
+        <label>Due Date:</label>
+        <input type="text" name="due_date" value="{{ task['Due Date'] }}" required><br>
+
+        <label>Priority:</label>
+        <select name="priority">
+            <option value="low" {% if task['Priority']=='low' %}selected{% endif %}>Low</option>
+            <option value="medium" {% if task['Priority']=='medium' %}selected{% endif %}>Medium</option>
+            <option value="high" {% if task['Priority']=='high' %}selected{% endif %}>High</option>
+        </select><br>
+
+
+        <button type="submit">Save Changes</button>
+    </form>
+    <br>
+    <a href="/">Back to Task List</a>
+</body>
+</html>

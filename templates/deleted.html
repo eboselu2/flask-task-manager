@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deleted Tasks</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body { background: #f9f9f9; padding: 30px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3 class="mb-4 text-danger">🗑️ Deleted Tasks</h3>
+
+        {% if deleted_tasks %}
+            <ul class="list-group">
+                {% for task in deleted_tasks %}
+                    <li class="list-group-item">
+                        {{ loop.index }}. {{ task.Task }} | Due: {{ task["Due Date"] }} | Priority: {{ task.Priority }} | Status: {{ task.Status }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No deleted tasks yet.</p>
+        {% endif %}
+
+        <br>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">← Back to Tasks</a>
+    </div>
+</body>
+</html>
